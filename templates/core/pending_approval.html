@@ -1,0 +1,15 @@
+
+{% extends "base.html" %}
+
+{% block title %}Approval Pending{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="card shadow-sm p-4 mx-auto" style="max-width: 600px;">
+        <h2>Registration Pending</h2>
+        <p>Your account is waiting for gym administrator approval.</p>
+        <p>Please contact your gym administrator for assistance.</p>
+        <a href="{% url 'logout' %}" class="btn btn-primary">Logout</a>
+    </div>
+</div>
+{% endblock %}
