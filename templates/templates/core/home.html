@@ -1,1 +1,50 @@
+{% extends "base.html" %}
 
+{% block title %}Welcome | Gym Management{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">Welcome to Your Gym</h1>
+        <p class="lead text-secondary">
+            Manage your gym, members, trainers, attendance and payments
+            from one platform.
+        </p>
+        <a href="/admin/" class="btn btn-primary btn-lg mt-3">
+            Get Started
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 p-4">
+                <h4>Member Management</h4>
+                <p class="text-secondary">
+                    Register members and manage their membership details.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 p-4">
+                <h4>Attendance Tracking</h4>
+                <p class="text-secondary">
+                    Keep track of daily gym attendance.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 p-4">
+                <h4>Financial Reports</h4>
+                <p class="text-secondary">
+                    Monitor income, expenses and gym performance.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
