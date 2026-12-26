@@ -1,0 +1,22 @@
+
+{% extends "base.html" %}
+
+{% block title %}Member Registration{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="card shadow-sm p-4 mx-auto" style="max-width: 700px;">
+        <h2>Join {{ gym.name }}</h2>
+        <p>Fill in your details to request membership.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit" class="btn btn-primary">
+                Submit Registration
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
