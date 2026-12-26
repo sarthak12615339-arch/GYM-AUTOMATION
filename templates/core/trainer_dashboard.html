@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Trainer Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2>Trainer Dashboard</h2>
+    <p>Welcome to {{ gym.name }}.</p>
+
+    <div class="card shadow-sm p-4">
+        <h5>Trainer Panel</h5>
+        <p>Welcome, {{ user.username }}.</p>
+        <p>Trainer management features will appear here.</p>
+    </div>
+</div>
+{% endblock %}
