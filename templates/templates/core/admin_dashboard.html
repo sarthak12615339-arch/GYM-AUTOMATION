@@ -1,1 +1,97 @@
+{% extends "base.html" %}
 
+{% block content %}
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">Gym Dashboard</h2>
+        <p class="text-secondary">
+            Welcome to {{ gym.name }}'s management dashboard.
+        </p>
+    </div>
+
+    <!-- Dashboard Statistics -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card shadow-sm p-3 h-100">
+                <h6 class="text-secondary">Total Members</h6>
+                <h2 class="fw-bold">{{ total_members|default:0 }}</h2>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card shadow-sm p-3 h-100">
+                <h6 class="text-secondary">Pending Memberships</h6>
+                <h2 class="fw-bold">{{ pending_memberships|default:0 }}</h2>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card shadow-sm p-3 h-100">
+                <h6 class="text-secondary">Total Income</h6>
+                <h2 class="fw-bold text-success">
+                    ₹{{ income|default:0|floatformat:2 }}
+                </h2>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card shadow-sm p-3 h-100">
+                <h6 class="text-secondary">Total Expenses</h6>
+                <h2 class="fw-bold text-danger">
+                    ₹{{ expenses|default:0|floatformat:2 }}
+                </h2>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card shadow-sm p-3 h-100">
+                <h6 class="text-secondary">Net Profit</h6>
+                <h2 class="fw-bold text-primary">
+                    ₹{{ profit|default:0|floatformat:2 }}
+                </h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recent Attendance -->
+    <div class="card shadow-sm p-3">
+        <h5 class="fw-bold mb-3">Recent Attendance</h5>
+
+        {% if recent_attendance %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Member</th>
+                        <th>Date</th>
+                        <th>Attendance</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for attendance in recent_attendance %}
+                    <tr>
+                        <td>
+                            {{ attendance.member.full_name|default:attendance.member.user.username }}
+                        </td>
+                        <td>{{ attendance.date|date:"d M Y" }}</td>
+                        <td>
+                            <span class="badge bg-success">Present</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="text-secondary mb-0">
+                No attendance records available yet.
+            </p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}
