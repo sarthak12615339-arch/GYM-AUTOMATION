@@ -77,7 +77,7 @@
                         <td>
                             {{ attendance.member.full_name|default:attendance.member.user.username }}
                         </td>
-                        <td>{{ attendance.date|date:"d M Y" }}</td>
+                        <td>{{ attendance.check_in|date:"d M Y" }}</td>
                         <td>
                             <span class="badge bg-success">Present</span>
                         </td>
