@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block title %}Platform Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2>Platform Super Admin Dashboard</h2>
+    <p>Manage all registered gyms.</p>
+
+    <div class="card p-3 shadow-sm">
+        <h5>Registered Gyms</h5>
+
+        {% if gyms %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Gym Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for gym in gyms %}
+                    <tr>
+                        <td>{{ gym.name }}</td>
+                        <td>{{ gym.contact_email }}</td>
+                        <td>
+                            {% if gym.is_active %}Active{% else %}Inactive{% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>No gyms registered yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
