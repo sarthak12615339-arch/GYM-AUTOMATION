@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+
+{% block title %}Member Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2>Member Dashboard</h2>
+    <p>Welcome to {{ gym.name }}.</p>
+
+    <div class="card shadow-sm p-4">
+        <h5>My Profile</h5>
+        {% if profile %}
+            <p><strong>Name:</strong> {{ profile.full_name }}</p>
+            <p><strong>Age:</strong> {{ profile.age }}</p>
+            <p><strong>Mobile:</strong> {{ profile.mobile_number }}</p>
+        {% else %}
+            <p>Profile information is not available.</p>
+        {% endif %}
+    </div>
+
+    <div class="card shadow-sm p-4 mt-3">
+        <h5>My Memberships</h5>
+        {% for membership in memberships %}
+            <p>{{ membership.plan.name }} — {{ membership.get_status_display }}</p>
+            <p>End date: {{ membership.end_date|default:"Not started" }}</p>
+        {% empty %}
+            <p>No membership records found.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
